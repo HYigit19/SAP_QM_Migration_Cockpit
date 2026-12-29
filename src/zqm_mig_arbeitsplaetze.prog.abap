@@ -35,6 +35,8 @@ START-OF-SELECTION.
   " Grunddaten
   go_job->rule( p = ':CRHD_API02/IN_CRHD_API02' f = 'VERAN' c = 'VERANTWORTLICHER' ).
   go_job->rule( p = ':CRHD_API02/IN_CRHD_API02' f = 'PLANV' c = 'PLANVERWENDUNG' ).
+  " Vorgabewertschlüssel ist in CR01 Pflicht; die Ladedatei hat dafür keine Spalte: SAP0 = ohne Vorgabewerte
+  go_job->rule( p = ':CRHD_API02/IN_CRHD_API02' f = 'VGWTS' c = 'VORGABEWERTSCHLUESSEL' x = 'SAP0' ).
 
   " Vorschlagswerte
   go_job->rule( p = ':CRHD_API03/IN_CRHD_API03' f = 'STEUS' c = 'STEUERSCHLUESSEL' ).

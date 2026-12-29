@@ -1496,6 +1496,14 @@ CLASS lcl_run IMPLEMENTATION.
             wait = abap_true.
       ENDIF.
 
+      " Nach dem Sichern nachsehen: manche Bausteine (Arbeitsplatz) melden Fehler nur im Anwendungsprotokoll
+      IF mv_test = abap_false AND lv_err = abap_false AND io_job->mv_extab IS NOT INITIAL AND mv_exwarn = abap_false.
+        IF exists( io_job = io_job is_tab = <ls_root> is_row = <ls_row> ) = abap_false AND mv_exwarn = abap_false.
+          lv_err = abap_true.
+          APPEND VALUE #( type = 'E' text = |Der Baustein hat keinen Fehler gemeldet, der Datensatz steht aber nicht in { io_job->mv_extab }. Anwendungsprotokoll prüfen (SLG1).| ) TO lt_msg.
+        ENDIF.
+      ENDIF.
+
       " 4. Protokoll: eine Zeile je Fehler, sonst eine Zeile mit den Meldungen
       IF lv_err = abap_true.
         LOOP AT lt_msg INTO DATA(ls_msg) WHERE type CA 'EAX'.
