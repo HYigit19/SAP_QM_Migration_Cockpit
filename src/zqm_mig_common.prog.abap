@@ -1498,7 +1498,16 @@ CLASS lcl_run IMPLEMENTATION.
 
       " Nach dem Sichern nachsehen: manche Bausteine (Arbeitsplatz) melden Fehler nur im Anwendungsprotokoll
       IF mv_test = abap_false AND lv_err = abap_false AND io_job->mv_extab IS NOT INITIAL AND mv_exwarn = abap_false.
-        IF exists( io_job = io_job is_tab = <ls_root> is_row = <ls_row> ) = abap_false AND mv_exwarn = abap_false.
+        " Bausteine, die selbst ohne Warten sichern, verbuchen im Hintergrund: einige Sekunden nachfragen
+        DATA(lv_found) = abap_false.
+        DO 15 TIMES.
+          IF exists( io_job = io_job is_tab = <ls_root> is_row = <ls_row> ) = abap_true OR mv_exwarn = abap_true.
+            lv_found = abap_true.
+            EXIT.
+          ENDIF.
+          WAIT UP TO 1 SECONDS.
+        ENDDO.
+        IF lv_found = abap_false.
           lv_err = abap_true.
           APPEND VALUE #( type = 'E' text = |Der Baustein hat keinen Fehler gemeldet, der Datensatz steht aber nicht in { io_job->mv_extab }. Anwendungsprotokoll prüfen (SLG1).| ) TO lt_msg.
         ENDIF.
