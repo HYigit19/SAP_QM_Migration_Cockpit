@@ -21,7 +21,8 @@ START-OF-SELECTION.
   go_job->exist( t = 'CRHD' w = `OBJTY='A';WERKS=WERK;ARBPL=ARBEITSPLATZ` ).
   go_job->step( fm = 'CRAP_WORKCENTER_CREATE' test = 'P' ).
   go_job->rule( p = 'TEST' c = '@TEST' ).
-  go_job->rule( p = 'IV_NO_COMMIT' x = 'X' o = abap_true ).
+  " IV_NO_COMMIT bleibt leer: der Baustein sichert selbst und räumt seine Puffer auf. Mit IV_NO_COMMIT bricht
+  " die Verbuchung ab dem zweiten Arbeitsplatz desselben Laufs ab.
   go_job->rule( p = 'IV_LANGU' c = 'SPRACHE' x = 'DE' o = abap_true ).
 
   " Kopf
