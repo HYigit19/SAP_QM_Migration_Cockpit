@@ -2,7 +2,7 @@
 
 ABAP-Teil des SAP QM Migrationscockpits für SAP S/4HANA: Die Transaktion `ZQM_DATA_MIGRATION` liest die Ladedatei aus dem Web-Cockpit, legt die QM-Stammdaten über SAP-Funktionsbausteine an und schreibt eine Ergebnisdatei, die das Web-Cockpit wieder einliest.
 
-**Stand:** Die Quelltexte sind mit abaplint auf Syntax geprüft, aber noch in keinem SAP-System aktiviert oder gelaufen.
+**Stand:** Am 29.12.2026 in einem S/4HANA-2023-System getestet: Alle fünf Objekte wurden mit den Massendaten aus `testdaten/` im Echtlauf ohne Fehler angelegt, die Zeilenzahlen in den SAP-Tabellen stimmen mit der Ladedatei überein.
 
 ## Inhalt
 
@@ -17,7 +17,6 @@ Das Repository ist im abapGit-Format aufgebaut (Ordner `src`).
 | `ZQM_MIG_AUSWAHLMENGEN` | Programm | Auswahlmengen und ihre Codes | `QPAM_SELECTED_SET_CREATE`, `QPAM_SELSET_CODE_CREATE` |
 | `ZQM_MIG_METHODEN` | Programm | Prüfmethoden | `BAPI_QMTB_SAVEREPLICA` |
 | `ZQM_MIG_MERKMALE` | Programm | Stammprüfmerkmale | `BAPI_QPMK_SAVEREPLICA` |
-| `ZQM_MIG_ARBEITSPLAETZE` | Programm | Arbeitsplätze | `CRAP_WORKCENTER_CREATE` |
 | `ZQM_MIG_PRUEFPLAENE` | Programm | Prüfpläne | `BAPI_INSPECTIONPLAN_CREATE` |
 
 ## Ins System holen
@@ -42,16 +41,14 @@ Danach: Ladedatei aus dem Web-Cockpit wählen, zuerst Testlauf, dann Echtlauf.
 
 Jedes Objektprogramm nennt in `go_job->rule( … )`, welche Spalte der Ladedatei in welchen Parameter und welches Feld des Bausteins geht. Die Namen werden zur Laufzeit gegen die Schnittstelle geprüft. Gibt es einen Namen nicht, meldet das Protokoll „Zuordnung offen“ mit den vorhandenen Feldern, und betroffene Datensätze werden nicht angelegt.
 
-| Programm | Stand der Feldnamen |
-|---|---|
-| `ZQM_MIG_MERKMALE`, `ZQM_MIG_PRUEFPLAENE` | überwiegend aus öffentlichen Beispielen belegt |
-| `ZQM_MIG_KATALOGE` | Parameter belegt, Felder angenommen |
-| `ZQM_MIG_METHODEN` | angenommen |
-| `ZQM_MIG_AUSWAHLMENGEN`, `ZQM_MIG_ARBEITSPLAETZE` | angenommen; die Bausteine sind von SAP nicht freigegeben |
+Die Zuordnungen aller fünf Objektprogramme sind im Test gegen die Schnittstellen eines S/4HANA-2023-Systems abgeglichen. In anderen Releases können Felder fehlen; der Lauf „Nur Schnittstellen der Bausteine ausgeben“ zeigt das.
 
 ## Hinweise
 
 - Hintergrundjob: Ladedatei auf den Anwendungsserver legen und „Dateien liegen auf dem Anwendungsserver“ ankreuzen.
 - Prüfpläne brauchen einen Nummernkreis mit externer Vergabe.
-- Noch nicht übertragen: Langtexte und Übersetzungen der Prüfpläne, Übersetzungen von Auswahlmengen und Arbeitsplätzen.
+- Arbeitsplätze legt das Cockpit nicht an. Die Arbeitsplätze, auf die Vorgänge der Prüfpläne verweisen, müssen in SAP schon bestehen.
+- Bei Planmerkmalen mit Stammprüfmerkmal übernimmt SAP den Kurztext des Stammprüfmerkmals in der Anmeldesprache des Laufs. Deshalb in der Sprache der Ladedatei anmelden.
+- Codes der Katalogart 9 verlangen eine Fehlerklasse; die Ladedatei hat dafür noch keine Spalte.
+- Noch nicht übertragen: Langtexte und Übersetzungen der Prüfpläne, Übersetzungen von Auswahlmengen.
 - Berechtigung: Transaktionscode `ZQM_DATA_MIGRATION` (S_TCODE), für Serverdateien S_DATASET.

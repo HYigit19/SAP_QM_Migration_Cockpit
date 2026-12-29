@@ -46,10 +46,7 @@ for (let i = 1; i <= 40; i++) {
     tx: { EN: qn ? `${QNe[i % 6]} characteristic ${p2(i)}` : `${QLe[i % 4]} characteristic ${p2(i)}` } });
   if (i <= 20) D.mk_methoden.push({ werk: W, merkmal: mic(i), version: '1', methode_werk: W, methode: 'ZMME' + p4(i), methode_version: '1' });
 }
-// 5 Arbeitsplätze
-for (let i = 1; i <= 10; i++) D.ap_plaetze.push({ werk: W, arbeitsplatz: 'ZMAP' + p4(i), art: '0001', kurztext: `Prüfplatz ${p2(i)} Wareneingang`, sprache: 'DE', verantwortlicher: '001', planverwendung: '009',
-  steuerschluessel: 'QM01', kostenstelle: '', gueltigab: AB, tx: i <= 2 ? { EN: `Inspection station ${p2(i)} goods receipt` } : {} });
-// 6 Prüfpläne
+// 5 Prüfpläne. Die Arbeitsplätze ZMAP0001 bis ZMAP0010 müssen in SAP schon bestehen (das Cockpit legt keine an).
 const MAT = ['54', '63', '67', '73', '74', '75', '79', '83', '84', '87', '89', '90', '91', '95', '96', '97', '101', '102', '106', '107'];
 for (let i = 1; i <= 25; i++) {
   const g = 'ZMPL' + p4(i), k = { plangruppe: g, zaehler: '01' };

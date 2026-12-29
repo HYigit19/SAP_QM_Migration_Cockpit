@@ -10,8 +10,7 @@
 *&   2 Auswahlmengen     ZQM_MIG_AUSWAHLMENGEN
 *&   3 Prüfmethoden      ZQM_MIG_METHODEN
 *&   4 Stammprüfmerkmale ZQM_MIG_MERKMALE
-*&   5 Arbeitsplätze     ZQM_MIG_ARBEITSPLAETZE
-*&   6 Prüfpläne         ZQM_MIG_PRUEFPLAENE
+*&   5 Prüfpläne         ZQM_MIG_PRUEFPLAENE
 *& Ergebnis: Protokoll am Bildschirm und Ergebnisdatei für das Web-Cockpit.
 *& Bleibt das Feld Ergebnisdatei leer, heißt sie <Ladedatei>.ergebnis.txt.
 *&
@@ -81,10 +80,6 @@ SELECTION-SCREEN BEGIN OF LINE.
 PARAMETERS p_o5 AS CHECKBOX DEFAULT 'X'.
 SELECTION-SCREEN COMMENT 3(70) c_o5 FOR FIELD p_o5.
 SELECTION-SCREEN END OF LINE.
-SELECTION-SCREEN BEGIN OF LINE.
-PARAMETERS p_o6 AS CHECKBOX DEFAULT 'X'.
-SELECTION-SCREEN COMMENT 3(70) c_o6 FOR FIELD p_o6.
-SELECTION-SCREEN END OF LINE.
 SELECTION-SCREEN END OF BLOCK b3.
 
 CLASS lcl_cockpit DEFINITION.
@@ -101,8 +96,7 @@ CLASS lcl_cockpit IMPLEMENTATION.
       ( prog = 'ZQM_MIG_AUSWAHLMENGEN'  title = `2 Auswahlmengen und ihre Codes`     tabs = `AM_MENGEN`   sel = p_o2 )
       ( prog = 'ZQM_MIG_METHODEN'       title = `3 Prüfmethoden`                     tabs = `ME_METHODEN` sel = p_o3 )
       ( prog = 'ZQM_MIG_MERKMALE'       title = `4 Stammprüfmerkmale`                tabs = `MK_MERKMALE` sel = p_o4 )
-      ( prog = 'ZQM_MIG_ARBEITSPLAETZE' title = `5 Arbeitsplätze`                    tabs = `AP_PLAETZE`  sel = p_o5 )
-      ( prog = 'ZQM_MIG_PRUEFPLAENE'    title = `6 Prüfpläne`                        tabs = `PP_KOPF`     sel = p_o6 ) ).
+      ( prog = 'ZQM_MIG_PRUEFPLAENE'    title = `5 Prüfpläne`                        tabs = `PP_KOPF`     sel = p_o5 ) ).
   ENDMETHOD.
 
   METHOD run.
@@ -238,8 +232,7 @@ INITIALIZATION.
   c_o2 = '2 Auswahlmengen und ihre Codes'.
   c_o3 = '3 Prüfmethoden'.
   c_o4 = '4 Stammprüfmerkmale'.
-  c_o5 = '5 Arbeitsplätze'.
-  c_o6 = '6 Prüfpläne'.
+  c_o5 = '5 Prüfpläne'.
 
 AT SELECTION-SCREEN ON VALUE-REQUEST FOR p_file.
   lcl_file=>f4( CHANGING cv_path = p_file ).

@@ -1496,7 +1496,7 @@ CLASS lcl_run IMPLEMENTATION.
             wait = abap_true.
       ENDIF.
 
-      " Nach dem Sichern nachsehen: manche Bausteine (Arbeitsplatz) melden Fehler nur im Anwendungsprotokoll
+      " Nach dem Sichern nachsehen: manche Bausteine melden Fehler nur im Anwendungsprotokoll
       IF mv_test = abap_false AND lv_err = abap_false AND io_job->mv_extab IS NOT INITIAL AND mv_exwarn = abap_false.
         " Bausteine, die selbst ohne Warten sichern, verbuchen im Hintergrund: einige Sekunden nachfragen
         DATA(lv_found) = abap_false.
