@@ -55,6 +55,7 @@ START-OF-SELECTION.
   go_job->rule( p = 'OPERATION' m = 'R' s = 'PP_VORGAENGE' f = 'RECORDING_VIEW' c = 'ERFASSUNGSSICHT' ).
 
   " 3. Prüfmerkmale. Das Stichprobenverfahren ist in der Ladedatei schon vom Vorgang übernommen.
+  " Mit Stammprüfmerkmal (Übernahme C) kommen die Steuerkennzeichen aus dem Stammprüfmerkmal; SAP lehnt eigene dann ab.
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'TASK_LIST_GROUP' c = 'PLANGRUPPE' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'GROUP_COUNTER' c = 'ZAEHLER' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'VALID_FROM' c = '^GUELTIGAB' ).
@@ -65,24 +66,24 @@ START-OF-SELECTION.
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'VMSTR_CHAR/VERSION' c = 'MIC_VERSION' o = abap_true ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'CHA_MASTER_IMPORT_MODUS' x = 'C' w = 'MIC' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'CHAR_DESCR' c = 'KURZTEXT' ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'QUANTITATIVE_IND' c = 'ART' v = 'QN=X;*=' ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'MEAS_VALUE_CONFIRM_IND' x = 'X' w = 'ART=QN' o = abap_true ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'ATTRIBUTE_REQUIRED_IND' x = 'X' w = 'AUSWAHLMENGE' o = abap_true ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'SAMPLING_PROCEDURE_IND' x = 'X' w = 'STICHPROBENVERFAHREN' o = abap_true ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'QUANTITATIVE_IND' c = 'ART' v = 'QN=X;*=' w = 'MIC=' ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'MEAS_VALUE_CONFIRM_IND' x = 'X' w = 'MIC=&ART=QN' o = abap_true ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'ATTRIBUTE_REQUIRED_IND' x = 'X' w = 'MIC=&AUSWAHLMENGE' o = abap_true ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'SAMPLING_PROCEDURE_IND' x = 'X' w = 'MIC=&STICHPROBENVERFAHREN' o = abap_true ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'SMPL_PROCEDURE' c = 'STICHPROBENVERFAHREN' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'SMPL_UNIT' c = 'PROBEMENGENEINHEIT' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'SMPL_QUANT' c = 'BASISPROBEMENGE' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'MEAS_UNIT' c = 'MASSEINHEIT' ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'UP_TOL_LMT_IND' x = 'X' w = 'OBERGRENZE' ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'LW_TOL_LMT_IND' x = 'X' w = 'UNTERGRENZE' ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'UP_TOL_LMT_IND' x = 'X' w = 'MIC=&OBERGRENZE' ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'LW_TOL_LMT_IND' x = 'X' w = 'MIC=&UNTERGRENZE' ).
   " ab hier Annahmen
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'UP_TOL_LMT/UPPER_LIMIT' c = 'OBERGRENZE' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'LW_TOL_LMT/LOWER_LIMIT' c = 'UNTERGRENZE' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'TARGET_VAL/TARGET_VALUE' c = 'SOLLWERT' ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'TARGET_VAL_CHECK_IND' x = 'X' w = 'SOLLWERT' o = abap_true ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'TARGET_VAL_CHECK_IND' x = 'X' w = 'MIC=&SOLLWERT' o = abap_true ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'DEC_PLACES/ACCURACY/DECIMALS' c = 'NACHKOMMASTELLEN' ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'CONFIRMATION_CATEGORY/OBLIGATORY_IND/REQUIRED_IND' c = 'PFLICHT' ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'RESULT_RECORDING_TYPE/RECORDING_TYPE' c = 'ERFASSUNG' v = 'S=;E=+;K=*;N=-' ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'CONFIRMATION_CATEGORY/OBLIGATORY_IND/REQUIRED_IND' c = 'PFLICHT' w = 'MIC=' ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'RESULT_RECORDING_TYPE/RECORDING_TYPE' c = 'ERFASSUNG' v = 'S=;E=+;K=*;N=-' w = 'MIC=' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'INSPMETHOD/INSP_METHOD/METHOD' c = 'METHODE' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'PMETHOD/PINSPMETHOD/PINSP_METHOD' c = 'METHODE_WERK' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'CAT_TYPE1' c = 'KATALOGART' o = abap_true ).

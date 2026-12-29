@@ -106,10 +106,19 @@ CLASS lcl_cockpit IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD run.
+    TYPES: BEGIN OF ty_sum,
+             tab TYPE ty_log-tab,
+             s   TYPE i,
+             t   TYPE i,
+             v   TYPE i,
+             e   TYPE i,
+           END OF ty_sum.
     DATA: lt_all  TYPE ty_logs,
           lt_log  TYPE ty_logs,
           lt_tabs TYPE ty_tabs,
-          lv_res  TYPE string.
+          lv_res  TYPE string,
+          lt_sum  TYPE STANDARD TABLE OF ty_sum WITH EMPTY KEY,
+          lv_prev TYPE string.
 
     AUTHORITY-CHECK OBJECT 'S_TCODE' ID 'TCD' FIELD 'ZQM_DATA_MIGRATION'.
     IF sy-subrc <> 0.
@@ -163,6 +172,33 @@ CLASS lcl_cockpit IMPLEMENTATION.
         CONTINUE.
       ENDIF.
       APPEND LINES OF lt_log TO lt_all.
+    ENDLOOP.
+
+    " Summe je Tabelle: Kopfsätze nach Ergebnis (ein Kopfsatz mit mehreren Fehlerzeilen zählt einmal)
+    LOOP AT lt_all INTO DATA(ls_cnt) WHERE key <> '*'.
+      READ TABLE lt_sum ASSIGNING FIELD-SYMBOL(<ls_sum>) WITH KEY tab = ls_cnt-tab.
+      IF sy-subrc <> 0.
+        APPEND VALUE #( tab = ls_cnt-tab ) TO lt_sum ASSIGNING <ls_sum>.
+      ENDIF.
+      DATA(lv_this) = |{ ls_cnt-tab }#{ ls_cnt-key }#{ ls_cnt-status }|.
+      IF lv_this = lv_prev.
+        CONTINUE.
+      ENDIF.
+      lv_prev = lv_this.
+      CASE ls_cnt-status.
+        WHEN 'S'.
+          <ls_sum>-s = <ls_sum>-s + 1.
+        WHEN 'T'.
+          <ls_sum>-t = <ls_sum>-t + 1.
+        WHEN 'V'.
+          <ls_sum>-v = <ls_sum>-v + 1.
+        WHEN 'E'.
+          <ls_sum>-e = <ls_sum>-e + 1.
+      ENDCASE.
+    ENDLOOP.
+    LOOP AT lt_sum INTO DATA(ls_sum).
+      APPEND VALUE #( tab = ls_sum-tab key = '*' status = 'I' stext = lcl_run=>status_text( 'I' )
+                      message = |Summe { ls_sum-tab }: { ls_sum-s } angelegt, { ls_sum-t } im Test fehlerfrei, { ls_sum-v } vorhanden, { ls_sum-e } mit Fehler| ) TO lt_all.
     ENDLOOP.
 
     " Ergebnisdatei für das Web-Cockpit

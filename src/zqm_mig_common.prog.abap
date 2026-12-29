@@ -849,7 +849,7 @@ CLASS lcl_job DEFINITION.
     "   p Parameter  m Art (S Struktur/Wert, R Zeile je Satz, T Zeile je Sprache, U wie T ohne Grundsprache, L Zeile je Langtextzeile)
     "   f Feld       c Spalte der Datei (^SPALTE = aus dem Kopfsatz; @LANG @TEXT @LINE @FORMAT @TEST @LIVE @TODAY)
     "   x fester Wert, bei c: Vorgabe für leere Zellen     v Umsetzung "A=1;B=2;*=3"
-    "   w nur wenn diese Spalte gefüllt ist (oder SPALTE=WERT)   s Tabelle der Datei für die Zeilen (leer = Kopfsatz)
+    "   w nur wenn diese Spalte gefüllt ist (oder SPALTE=WERT, SPALTE= für leer; mehrere mit &)   s Tabelle der Datei für die Zeilen (leer = Kopfsatz)
     "   o Regel darf entfallen, wenn es Parameter oder Feld nicht gibt
     METHODS rule
       IMPORTING p TYPE csequence
@@ -1150,15 +1150,20 @@ CLASS lcl_run IMPLEMENTATION.
           lv_cv  TYPE string.
     CLEAR ev_skip.
     " Bedingung: Spalte gefüllt oder SPALTE=WERT
+    " mehrere Bedingungen mit & verbinden, "SPALTE=" heißt: Spalte ist leer
     IF is_rule-cond IS NOT INITIAL.
-      SPLIT is_rule-cond AT '=' INTO lv_cc lv_cv.
-      DATA(lv_have) = COND string(
-        WHEN lv_cc(1) = '^' THEN lcl_file=>val( is_tab = is_root is_row = is_row iv_col = substring( val = lv_cc off = 1 ) )
-        ELSE lcl_file=>val( is_tab = is_stab is_row = is_srow iv_col = lv_cc ) ).
-      IF ( is_rule-cond CS '=' AND lv_have <> lv_cv ) OR ( is_rule-cond NS '=' AND lv_have IS INITIAL ).
-        ev_skip = abap_true.
-        RETURN.
-      ENDIF.
+      SPLIT is_rule-cond AT '&' INTO TABLE DATA(lt_cond).
+      LOOP AT lt_cond INTO DATA(lv_one).
+        CLEAR: lv_cc, lv_cv.
+        SPLIT lv_one AT '=' INTO lv_cc lv_cv.
+        DATA(lv_have) = COND string(
+          WHEN lv_cc(1) = '^' THEN lcl_file=>val( is_tab = is_root is_row = is_row iv_col = substring( val = lv_cc off = 1 ) )
+          ELSE lcl_file=>val( is_tab = is_stab is_row = is_srow iv_col = lv_cc ) ).
+        IF ( lv_one CS '=' AND lv_have <> lv_cv ) OR ( lv_one NS '=' AND lv_have IS INITIAL ).
+          ev_skip = abap_true.
+          RETURN.
+        ENDIF.
+      ENDLOOP.
     ENDIF.
     lv_col = is_rule-col.
     IF lv_col IS INITIAL.
