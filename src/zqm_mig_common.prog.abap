@@ -151,7 +151,7 @@ CLASS lcl_file IMPLEMENTATION.
   METHOD check_server_file.
     " Berechtigung S_DATASET für die Datei auf dem Anwendungsserver
     DATA: lv_name TYPE authb-filename,
-          lv_act  TYPE authb-activity.
+          lv_act  TYPE authb-actvt.
     DESCRIBE FIELD lv_name LENGTH DATA(lv_max) IN CHARACTER MODE.
     IF strlen( iv_path ) > lv_max.
       RAISE EXCEPTION NEW lcx_mig( |Der Dateiname { iv_path } ist zu lang (höchstens { lv_max } Zeichen).| ).
@@ -385,11 +385,19 @@ CLASS lcl_fill IMPLEMENTATION.
                    <lv_nxt> TYPE any.
     DATA lv_exit TYPE string.
     DATA lv_fm TYPE funcname.
+    DATA lv_off TYPE i VALUE -1.
+    DATA lv_unit TYPE t006-msehi.
+    FIELD-SYMBOLS <lv_chr> TYPE c.
 
     ASSIGN cs_data TO <lv_cur>.
     IF iv_path IS NOT INITIAL.
       SPLIT iv_path AT '-' INTO TABLE DATA(lt_path).
       LOOP AT lt_path INTO DATA(lv_part).
+        " FELD+n: ein Zeichen an Stelle n einer Kennzeichenleiste (n ab 0)
+        IF lv_part CS '+'.
+          lv_off = substring_after( val = lv_part sub = '+' ).
+          lv_part = substring_before( val = lv_part sub = '+' ).
+        ENDIF.
         ASSIGN COMPONENT lv_part OF STRUCTURE <lv_cur> TO <lv_nxt>.
         IF sy-subrc <> 0.
           RAISE EXCEPTION NEW lcx_mig( |Feld { iv_path } gibt es nicht.| ).
@@ -402,6 +410,22 @@ CLASS lcl_fill IMPLEMENTATION.
     IF lo_type->kind <> cl_abap_typedescr=>kind_elem.
       RAISE EXCEPTION NEW lcx_mig( |{ iv_path } ist kein einzelnes Feld.| ).
     ENDIF.
+    IF lv_off >= 0.
+      IF lo_type->type_kind <> cl_abap_typedescr=>typekind_char
+         OR lv_off >= lo_type->length / cl_abap_char_utilities=>charsize.
+        RAISE EXCEPTION NEW lcx_mig( |Stelle { lv_off } gibt es in Feld { iv_path } nicht.| ).
+      ENDIF.
+      IF strlen( iv_value ) > 1.
+        RAISE EXCEPTION NEW lcx_mig( |Wert "{ iv_value }" ist für { iv_path } zu lang (ein Zeichen).| ).
+      ENDIF.
+      ASSIGN <lv_cur> TO <lv_chr>.
+      IF iv_value IS INITIAL.
+        <lv_chr>+lv_off(1) = space.
+      ELSE.
+        <lv_chr>+lv_off(1) = iv_value.
+      ENDIF.
+      RETURN.
+    ENDIF.
     IF iv_value IS INITIAL.
       CLEAR <lv_cur>.
       RETURN.
@@ -413,6 +437,15 @@ CLASS lcl_fill IMPLEMENTATION.
         " Konvertierungsexit des Feldes (führende Nullen, Material, Einheit, Sprache)
         lv_exit = lo_elem->edit_mask.
         REPLACE ALL OCCURRENCES OF '=' IN lv_exit WITH ``.
+        " Einheit: interner Schlüssel (ST, MM) gilt in jeder Anmeldesprache
+        IF lv_exit = 'CUNIT' AND strlen( iv_value ) <= 3.
+          lv_unit = iv_value.
+          SELECT SINGLE msehi FROM t006 WHERE msehi = @lv_unit INTO @lv_unit.
+          IF sy-subrc = 0.
+            <lv_cur> = lv_unit.
+            RETURN.
+          ENDIF.
+        ENDIF.
         IF lv_exit = 'ALPHA' OR lv_exit = 'MATN1' OR lv_exit = 'CUNIT' OR lv_exit = 'ISOLA' OR lv_exit = 'NUMCV'.
           lv_fm = |CONVERSION_EXIT_{ lv_exit }_INPUT|.
           TRY.
@@ -648,6 +681,9 @@ CLASS lcl_fm IMPLEMENTATION.
         SPLIT lv_alt AT '-' INTO TABLE DATA(lt_path).
         ASSIGN <ls_line> TO <lv_comp>.
         LOOP AT lt_path INTO DATA(lv_part).
+          IF lv_part CS '+'.
+            lv_part = substring_before( val = lv_part sub = '+' ).
+          ENDIF.
           ASSIGN COMPONENT lv_part OF STRUCTURE <lv_comp> TO <lv_comp>.
           IF sy-subrc <> 0.
             lv_ok = abap_false.

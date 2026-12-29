@@ -36,22 +36,25 @@ START-OF-SELECTION.
   go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_COMPLETE' x = 'X' ).
 
   " Steuerkennzeichen (Struktur QMKST)
-  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-QUANTITAT' c = 'ART' v = 'QN=X;*=' ).
-  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-RZWANG' c = 'PFLICHT' ).
-  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-ESTUKZ' c = 'ERFASSUNG' v = 'S=;E=+;K=*;N==' ).
-  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-STICHPR' c = 'STICHPROBE' ).
-  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-PRUEFKAT' x = 'X' w = 'AUSWAHLMENGE' ).
-  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-MESSWERTE' x = 'X' w = 'ART=QN' ).
-  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-SOLLPRUEF' x = 'X' w = 'SOLLWERT' ).
-  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-TOLERUNTEN' x = 'X' w = 'UNTERGRENZE' ).
-  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-TOLEROBEN' x = 'X' w = 'OBERGRENZE' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-QUANTITAT/IND_CONTROL+0' c = 'ART' v = 'QN=X;*=' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-RZWANG/IND_CONTROL+10' c = 'PFLICHT' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-ESTUKZ/IND_CONTROL+8' c = 'ERFASSUNG' v = 'S=;E=+;K=*;N=-' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-STICHPR/IND_CONTROL+15' c = 'STICHPROBE' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-PRUEFKAT/IND_CONTROL+2' x = 'X' w = 'AUSWAHLMENGE' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-MESSWERTE/IND_CONTROL+1' x = 'X' w = 'ART=QN' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-SOLLPRUEF/IND_CONTROL+5' x = 'X' w = 'SOLLWERT' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-TOLERUNTEN/IND_CONTROL+4' x = 'X' w = 'UNTERGRENZE' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_CONTROL-TOLEROBEN/IND_CONTROL+3' x = 'X' w = 'OBERGRENZE' ).
 
   " Quantitative Daten
   go_job->rule( p = 'MSTCHA' m = 'R' f = 'DEC_PLACES/ACCURACY/DECIMALS' c = 'NACHKOMMASTELLEN' ).
-  go_job->rule( p = 'MSTCHA' m = 'R' f = 'MEAS_UNIT/UNIT_OF_MEAS/UNIT' c = 'MASSEINHEIT' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'MEAS_UNIT/MESURE_UNIT_QUANT/UNIT_OF_MEAS/UNIT' c = 'MASSEINHEIT' ).
   go_job->rule( p = 'MSTCHA' m = 'R' f = 'TARGET_VAL/TARGET_VALUE' c = 'SOLLWERT' ).
   go_job->rule( p = 'MSTCHA' m = 'R' f = 'LW_TOL_LMT/LOWER_LIMIT/LW_LMT' c = 'UNTERGRENZE' ).
   go_job->rule( p = 'MSTCHA' m = 'R' f = 'UP_TOL_LMT/UPPER_LIMIT/UP_LMT' c = 'OBERGRENZE' ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_TARG_VALUE' x = 'X' w = 'SOLLWERT' o = abap_true ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_LOWER_LIMIT' x = 'X' w = 'UNTERGRENZE' o = abap_true ).
+  go_job->rule( p = 'MSTCHA' m = 'R' f = 'IND_UPPER_LIMIT' x = 'X' w = 'OBERGRENZE' o = abap_true ).
 
   " Infofelder
   go_job->rule( p = 'MSTCHA' m = 'R' f = 'INFO_FIELD1/INFOFIELD1/INFO1/DUMMY10' c = 'INFOFELD1' ).

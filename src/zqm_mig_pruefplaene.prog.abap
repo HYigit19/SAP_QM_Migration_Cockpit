@@ -21,7 +21,7 @@ START-OF-SELECTION.
   DATA(go_job) = go_run->job( iv_tab = 'PP_KOPF' iv_keys = 'PLANGRUPPE,ZAEHLER' iv_title = 'Prüfpläne' ).
   go_job->exist( t = 'PLKO' w = `PLNTY='Q';PLNNR=PLANGRUPPE;PLNAL=ZAEHLER` ).
   go_job->step( fm = 'BAPI_INSPECTIONPLAN_CREATE' test = 'P' ).
-  go_job->rule( p = 'TESTRUN' c = '@TEST' ).
+  go_job->rule( p = 'TESTRUN' f = 'BAPIFLAG' c = '@TEST' ).
 
   " 1. Plankopf
   go_job->rule( p = 'TASK' m = 'R' f = 'TASK_LIST_GROUP' c = 'PLANGRUPPE' ).
@@ -62,10 +62,13 @@ START-OF-SELECTION.
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'INSPCHAR' c = 'MERKMALNR' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'MSTR_CHAR' c = 'MIC' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'PMSTR_CHAR' c = 'MIC_WERK' ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'VMSTR_CHAR/VERSION' c = 'MIC_VERSION' ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'VMSTR_CHAR/VERSION' c = 'MIC_VERSION' o = abap_true ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'CHA_MASTER_IMPORT_MODUS' x = 'C' w = 'MIC' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'CHAR_DESCR' c = 'KURZTEXT' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'QUANTITATIVE_IND' c = 'ART' v = 'QN=X;*=' ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'MEAS_VALUE_CONFIRM_IND' x = 'X' w = 'ART=QN' o = abap_true ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'ATTRIBUTE_REQUIRED_IND' x = 'X' w = 'AUSWAHLMENGE' o = abap_true ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'SAMPLING_PROCEDURE_IND' x = 'X' w = 'STICHPROBENVERFAHREN' o = abap_true ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'SMPL_PROCEDURE' c = 'STICHPROBENVERFAHREN' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'SMPL_UNIT' c = 'PROBEMENGENEINHEIT' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'SMPL_QUANT' c = 'BASISPROBEMENGE' ).
@@ -79,10 +82,10 @@ START-OF-SELECTION.
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'TARGET_VAL_CHECK_IND' x = 'X' w = 'SOLLWERT' o = abap_true ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'DEC_PLACES/ACCURACY/DECIMALS' c = 'NACHKOMMASTELLEN' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'CONFIRMATION_CATEGORY/OBLIGATORY_IND/REQUIRED_IND' c = 'PFLICHT' ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'RESULT_RECORDING_TYPE/RECORDING_TYPE' c = 'ERFASSUNG' v = 'S=;E=+;K=*;N==' ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'RESULT_RECORDING_TYPE/RECORDING_TYPE' c = 'ERFASSUNG' v = 'S=;E=+;K=*;N=-' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'INSPMETHOD/INSP_METHOD/METHOD' c = 'METHODE' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'PMETHOD/PINSPMETHOD/PINSP_METHOD' c = 'METHODE_WERK' ).
-  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'CAT_TYPE1' c = 'KATALOGART' ).
+  go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'CAT_TYPE1' c = 'KATALOGART' o = abap_true ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'SEL_SET1' c = 'AUSWAHLMENGE' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'PSEL_SET1' c = 'AUSWAHLMENGE_WERK' ).
   go_job->rule( p = 'INSPCHARACTERISTIC' m = 'R' s = 'PP_MERKMALE' f = 'DYN_MODIF_RULE/MODIF_RULE' c = 'DYNREGEL' ).

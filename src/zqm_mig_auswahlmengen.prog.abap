@@ -27,7 +27,8 @@ START-OF-SELECTION.
   go_job->rule( p = ':QPAM/I_QPAM/IS_QPAM/QPAM' f = 'AUSWAHLMGE' c = 'AUSWAHLMENGE' ).
   go_job->rule( p = ':QPAM/I_QPAM/IS_QPAM/QPAM' f = 'KTX01/KURZTEXT' c = 'KURZTEXT' ).
   go_job->rule( p = ':QPAM/I_QPAM/IS_QPAM/QPAM' f = 'STATUS' c = 'STATUS' ).
-  go_job->rule( p = ':QPAM/I_QPAM/IS_QPAM/QPAM' f = 'SPRACHE' c = 'SPRACHE' o = abap_true ).
+  go_job->rule( p = ':QPAM/I_QPAM/IS_QPAM/QPAM' f = 'SPRACHE/KSP01' c = 'SPRACHE' x = 'DE' o = abap_true ).
+  go_job->rule( p = 'I_SAVE' x = 'X' o = abap_true ).
 
   " Codes der Auswahlmenge, ein Aufruf je Code
   go_job->step( fm = 'QPAM_SELSET_CODE_CREATE' each = 'AM_CODES' ).
@@ -38,6 +39,7 @@ START-OF-SELECTION.
   go_job->rule( p = ':QPAC/I_QPAC/IS_QPAC/QPAC' s = 'AM_CODES' f = 'CODE' c = 'CODE' ).
   go_job->rule( p = ':QPAC/I_QPAC/IS_QPAC/QPAC' s = 'AM_CODES' f = 'BEWERTUNG' c = 'BEWERTUNG' ).
   go_job->rule( p = ':QPAC/I_QPAC/IS_QPAC/QPAC' s = 'AM_CODES' f = 'FEHLKLASSE' c = 'FEHLERKLASSE' ).
+  go_job->rule( p = 'I_SAVE' x = 'X' o = abap_true ).
 
   go_job->hint( c = 'TX_*' text = 'Übersetzungen der Auswahlmenge überträgt dieses Programm noch nicht.' ).
 

@@ -19,14 +19,17 @@ START-OF-SELECTION.
 
   DATA(go_job) = go_run->job( iv_tab = 'AP_PLAETZE' iv_keys = 'WERK,ARBEITSPLATZ' iv_title = 'Arbeitsplätze' ).
   go_job->exist( t = 'CRHD' w = `OBJTY='A';WERKS=WERK;ARBPL=ARBEITSPLATZ` ).
-  go_job->step( fm = 'CRAP_WORKCENTER_CREATE' ).
+  go_job->step( fm = 'CRAP_WORKCENTER_CREATE' test = 'P' ).
+  go_job->rule( p = 'TEST' c = '@TEST' ).
+  go_job->rule( p = 'IV_NO_COMMIT' x = 'X' o = abap_true ).
+  go_job->rule( p = 'IV_LANGU' c = 'SPRACHE' x = 'DE' o = abap_true ).
 
   " Kopf
   go_job->rule( p = ':CRHD_API01/IN_CRHD_API01' f = 'ARBPL' c = 'ARBEITSPLATZ' ).
   go_job->rule( p = ':CRHD_API01/IN_CRHD_API01' f = 'WERKS' c = 'WERK' ).
   go_job->rule( p = ':CRHD_API01/IN_CRHD_API01' f = 'VERWE' c = 'ART' ).
   go_job->rule( p = ':CRHD_API01/IN_CRHD_API01' f = 'KTEXT' c = 'KURZTEXT' ).
-  go_job->rule( p = ':CRHD_API01/IN_CRHD_API01' f = 'BEGDA' c = 'GUELTIGAB' ).
+  go_job->rule( p = ':CRHD_API01/IN_CRHD_API01' f = 'BEGDA' c = 'GUELTIGAB' o = abap_true ).
   go_job->rule( p = ':CRHD_API01/IN_CRHD_API01' f = 'SPRAS/KTEXT_SPRAS' c = 'SPRACHE' o = abap_true ).
 
   " Grunddaten
