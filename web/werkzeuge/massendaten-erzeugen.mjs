@@ -1,9 +1,11 @@
-// Massendaten für den Test in S4H/500: erzeugt mit den Modulen des Web-Cockpits
+// Massendaten für den Ladetest: erzeugt mit den Modulen des Web-Cockpits
 // (schema.js, validate.js, ladedatei.js), Export wie über "Ladedatei erzeugen".
+// Aufruf im Ordner web:  node werkzeuge/massendaten-erzeugen.mjs
+// Schreibt abap/testdaten/qm_massendaten.txt
 import fs from 'node:fs';
-import { TABLES, MODULES, keyOf } from './js/schema.js';
-import { buildLoadFile } from './js/ladedatei.js';
-import { crossCheck } from './js/validate.js';
+import { TABLES, MODULES, keyOf } from '../js/schema.js';
+import { buildLoadFile } from '../js/ladedatei.js';
+import { crossCheck } from '../js/validate.js';
 
 const W = '1010', AB = '2026-01-01';
 const p2 = (n) => String(n).padStart(2, '0'), p4 = (n) => String(n).padStart(4, '0');
@@ -93,6 +95,5 @@ for (const [tid, t] of Object.entries(TABLES)) {
 let cross = [];
 try { cross = crossCheck(rowsOf) || []; } catch (e) { cross = [{ msg: 'crossCheck: ' + e.message }]; }
 const out = buildLoadFile({ rowsOf });
-fs.writeFileSync('/home/claude/massendaten/qm_massendaten.txt', out.text, 'utf8');
-fs.writeFileSync('/home/claude/massendaten/daten.json', JSON.stringify(D), 'utf8');
+fs.writeFileSync(new URL('../../abap/testdaten/qm_massendaten.txt', import.meta.url), out.text, 'utf8');
 console.log(JSON.stringify({ counts: out.counts, total: out.total, bytes: Buffer.byteLength(out.text), probleme: probleme.slice(0, 20), nProbleme: probleme.length, cross: Array.isArray(cross) ? cross.slice(0, 5) : cross }, null, 1));
