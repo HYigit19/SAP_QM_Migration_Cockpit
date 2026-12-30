@@ -319,3 +319,30 @@ input.input { width: 220px; }
 .more[open] summary { margin-bottom: 8px; }
 .mono-notes { font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; }
 .obj { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- Neues Design: blaue Seitenleiste, Karten mit weichem Schatten ---------- */
+:root { --bg: #F3F6FC; --line: #DBE3F2; --line-2: #EDF1F8; --r: 14px; --shadow: 0 10px 30px rgba(11, 21, 48, 0.07);
+  --font: 'Poppins', 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+.app { background: var(--bg); }
+.side { margin: 14px 0 14px 14px; border-right: 0; border-radius: 24px; color: #fff;
+  background: linear-gradient(180deg, #0851FD 0%, #0A44D6 50%, #0A2A8C 100%); box-shadow: 0 18px 40px rgba(8, 81, 253, 0.28); }
+.side :focus-visible { outline-color: #fff; }
+.side .brand-mark { background: #fff; color: var(--accent); }
+.side .brand-name, .side .brand-name small { color: #fff; }
+.side .brand-name small { opacity: 0.88; }
+.side .nav-group { color: rgba(255, 255, 255, 0.82); }
+.side .nav-item { color: rgba(255, 255, 255, 0.93); border-radius: 10px; }
+.side .nav-item:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.side .nav-item.on { background: rgba(255, 255, 255, 0.17); color: #fff; }
+.side .nav-nr { border-color: rgba(255, 255, 255, 0.55); color: #fff; background: transparent; }
+.side .nav-item.on .nav-nr { background: #fff; color: var(--accent); border-color: #fff; }
+.side .nav-count, .side .nav-item.on .nav-count { color: rgba(255, 255, 255, 0.9); }
+.side .side-foot { border-top-color: rgba(255, 255, 255, 0.22); color: rgba(255, 255, 255, 0.9); }
+.side .side-foot a, .side .side-foot strong { color: #fff; }
+.top { background: transparent; border-bottom: 0; }
+.card { border: 0; border-radius: 20px; box-shadow: var(--shadow); }
+.btn { border-radius: 12px; }
+.btn-primary { box-shadow: 0 8px 18px rgba(8, 81, 253, 0.26); }
+h1 { letter-spacing: -0.01em; }
+@media (max-width: 900px) { .side { margin: 10px 10px 0; border-radius: 18px; } }
+.side .side-foot, .side .side-foot * { color: rgba(255, 255, 255, 0.92); }
